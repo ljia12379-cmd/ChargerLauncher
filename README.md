@@ -55,8 +55,11 @@ dotnet build ChargerLauncher.csproj -c Release
 
 ---
 
-## 开源许可
+## 开源许可与代码签名
 
 本项目基于 [MIT License](LICENSE) 开源。
+
+- **代码签名政策**：详见 [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md)
+- Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
 
 > 免责声明：Minecraft 是 Mojang Synergies AB / Microsoft 的注册商标，本项目为第三方开源启动器，与 Mojang 或 Microsoft 无官方关联。

@@ -1,0 +1,72 @@
+name: Release and Sign (SignPath)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. v1.1.0-beta)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-sign:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.event.release.tag_name }}
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Publish Portable Win-x64
+        run: |
+          dotnet publish ChargerLauncher.csproj -c Release -r win-x64 --self-contained false -o publish/ChargerLauncher-win-x64
+          Copy-Item README.md publish/ChargerLauncher-win-x64/
+          Copy-Item LICENSE publish/ChargerLauncher-win-x64/
+
+      - name: Create Unsigned Archive
+        shell: pwsh
+        run: |
+          $tag = "${{ github.event.inputs.tag || github.event.release.tag_name }}"
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Compress-Archive -Path publish/ChargerLauncher-win-x64/* -DestinationPath "dist/ChargerLauncher-$tag-win-x64.zip" -Force
+
+      - name: Upload Unsigned Artifact for SignPath
+        id: upload-unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: charger-launcher-unsigned
+          path: dist/ChargerLauncher-*.zip
+
+      - name: Submit Signing Request to SignPath
+        if: ${{ env.HAS_SIGNPATH_TOKEN == 'true' }}
+        env:
+          HAS_SIGNPATH_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN != '' }}
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'charger-launcher' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
+          github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed-output
+
+      - name: Upload Signed Archive to GitHub Release
+        if: ${{ env.HAS_SIGNPATH_TOKEN == 'true' && github.event_name == 'release' }}
+        env:
+          HAS_SIGNPATH_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN != '' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        uses: softprops/action-gh-release@v2
+        with:
+          files: signed-output/*.zip

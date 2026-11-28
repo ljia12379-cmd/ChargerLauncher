@@ -9,8 +9,14 @@
     <AssemblyName>ChargerLauncher</AssemblyName>
     <RootNamespace>GemCraftLauncher</RootNamespace>
     <Version>1.1.0-beta</Version>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <FileVersion>1.1.0.0</FileVersion>
     <Product>Charger Launcher</Product>
-    <Description>AI-powered Minecraft Java Edition Launcher</Description>
+    <Authors>ljia12379-cmd</Authors>
+    <Company>Charger Launcher Open Source</Company>
+    <Copyright>Copyright (c) 2026 Charger Launcher Contributors</Copyright>
+    <RepositoryUrl>https://github.com/ljia12379-cmd/ChargerLauncher</RepositoryUrl>
+    <Description>AI-powered Minecraft Java Edition Launcher with Built-in One-Click Server Panel</Description>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
 
