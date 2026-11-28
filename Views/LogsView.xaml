@@ -1,0 +1,55 @@
+<UserControl x:Class="GemCraftLauncher.Views.LogsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <Grid MaxWidth="1040" Margin="32,20,32,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <StackPanel>
+                <TextBlock Text="实时日志与 AI 崩溃诊断" FontSize="26" FontWeight="SemiBold"/>
+                <TextBlock Text="实时监控 Minecraft 标准输出与错误流；遇到崩溃时可一键交由 AI 深度定位冲突模组与修复方案"
+                           FontSize="13" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button Style="{StaticResource GeminiTonalButton}" Content="清空日志" Command="{Binding ClearLogsCommand}" Margin="0,0,10,0"/>
+                <Button Style="{StaticResource GeminiPrimaryButton}" Content="✨ 让 AI 诊断日志" Command="{Binding DiagnoseCrashWithAiCommand}"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Crash Alert Banner -->
+        <Border Grid.Row="1"
+                Visibility="{Binding HasCrashAlert, Converter={StaticResource BoolToVis}}"
+                Background="#2A1C1E"
+                BorderBrush="{DynamicResource DangerBrush}"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="16,12"
+                Margin="0,0,0,14">
+            <Grid>
+                <TextBlock Text="{Binding CrashSummaryBanner}" Foreground="#FAD2CF" FontSize="13.5" VerticalAlignment="Center"/>
+                <Button Style="{StaticResource GeminiPrimaryButton}" Content="立即 AI 诊断" HorizontalAlignment="Right"
+                        Command="{Binding DiagnoseCrashWithAiCommand}"/>
+            </Grid>
+        </Border>
+
+        <!-- Terminal Output -->
+        <Border Grid.Row="2" Style="{StaticResource GeminiCard}" Background="#0D0E10" Padding="14">
+            <TextBox x:Name="LogTextBox"
+                     Text="{Binding LiveLogText, Mode=OneWay}"
+                     IsReadOnly="True"
+                     Background="Transparent"
+                     Foreground="#D2E3FC"
+                     BorderThickness="0"
+                     FontFamily="Cascadia Mono, Consolas, Courier New"
+                     FontSize="12.5"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"
+                     TextChanged="LogTextBox_TextChanged"/>
+        </Border>
+    </Grid>
+</UserControl>

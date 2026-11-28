@@ -1,0 +1,23 @@
+# Build outputs
+bin/
+obj/
+publish/
+*.user
+*.suo
+*.cache
+
+# IDE & OS
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Runtime data, credentials, API keys & Minecraft files (NEVER commit)
+charger_data/
+gemcraft_data/
+.minecraft/
+config.json
+*.log
+startup_error.log

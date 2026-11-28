@@ -1,0 +1,79 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Google Gemini Dark Palette -->
+    <Color x:Key="AppBgColor">#131314</Color>
+    <Color x:Key="SidebarBgColor">#1E1F20</Color>
+    <Color x:Key="CardBgColor">#1E1F20</Color>
+    <Color x:Key="SurfaceElevatedColor">#282A2C</Color>
+    <Color x:Key="HoverBgColor">#333537</Color>
+    <Color x:Key="PressedBgColor">#3E4044</Color>
+    <Color x:Key="BorderSubtleColor">#2E3033</Color>
+    <Color x:Key="BorderStrongColor">#444746</Color>
+
+    <Color x:Key="TextPrimaryColor">#E3E3E3</Color>
+    <Color x:Key="TextSecondaryColor">#C4C7C5</Color>
+    <Color x:Key="TextMutedColor">#8E918F</Color>
+
+    <Color x:Key="AccentBlueColor">#A8C7FA</Color>
+    <Color x:Key="AccentBlueHoverColor">#D3E3FD</Color>
+    <Color x:Key="AccentOnPrimaryColor">#062E6F</Color>
+    <Color x:Key="NavActiveBgColor">#004A77</Color>
+    <Color x:Key="NavActiveTextColor">#C2E7FF</Color>
+
+    <Color x:Key="UserBubbleBgColor">#282A2C</Color>
+    <Color x:Key="SuccessColor">#81C995</Color>
+    <Color x:Key="DangerColor">#F28B82</Color>
+    <Color x:Key="WarningColor">#FDD663</Color>
+
+    <SolidColorBrush x:Key="AppBgBrush" Color="{StaticResource AppBgColor}"/>
+    <SolidColorBrush x:Key="SidebarBgBrush" Color="{StaticResource SidebarBgColor}"/>
+    <SolidColorBrush x:Key="CardBgBrush" Color="{StaticResource CardBgColor}"/>
+    <SolidColorBrush x:Key="SurfaceElevatedBrush" Color="{StaticResource SurfaceElevatedColor}"/>
+    <SolidColorBrush x:Key="HoverBgBrush" Color="{StaticResource HoverBgColor}"/>
+    <SolidColorBrush x:Key="PressedBgBrush" Color="{StaticResource PressedBgColor}"/>
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleColor}"/>
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource BorderStrongColor}"/>
+
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+    <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}"/>
+
+    <SolidColorBrush x:Key="AccentBlueBrush" Color="{StaticResource AccentBlueColor}"/>
+    <SolidColorBrush x:Key="AccentBlueHoverBrush" Color="{StaticResource AccentBlueHoverColor}"/>
+    <SolidColorBrush x:Key="AccentOnPrimaryBrush" Color="{StaticResource AccentOnPrimaryColor}"/>
+    <SolidColorBrush x:Key="NavActiveBgBrush" Color="{StaticResource NavActiveBgColor}"/>
+    <SolidColorBrush x:Key="NavActiveTextBrush" Color="{StaticResource NavActiveTextColor}"/>
+
+    <SolidColorBrush x:Key="UserBubbleBgBrush" Color="{StaticResource UserBubbleBgColor}"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+
+    <LinearGradientBrush x:Key="GeminiSparkleGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#4285F4" Offset="0.0"/>
+        <GradientStop Color="#9B72CB" Offset="0.52"/>
+        <GradientStop Color="#D96570" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GeminiGreetingGradient" StartPoint="0,0.5" EndPoint="1,0.5">
+        <GradientStop Color="#4B90FF" Offset="0.0"/>
+        <GradientStop Color="#A174D8" Offset="0.48"/>
+        <GradientStop Color="#FF5546" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <!-- Liquid Glass Specular Rim & Sheen -->
+    <LinearGradientBrush x:Key="GlassRimBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#58FFFFFF" Offset="0.0"/>
+        <GradientStop Color="#16FFFFFF" Offset="0.42"/>
+        <GradientStop Color="#12FFFFFF" Offset="0.78"/>
+        <GradientStop Color="#38A8C7FA" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GlassSheenBrush" StartPoint="0,0" EndPoint="0.85,1">
+        <GradientStop Color="#1CFFFFFF" Offset="0.0"/>
+        <GradientStop Color="#06FFFFFF" Offset="0.45"/>
+        <GradientStop Color="#00FFFFFF" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="ScrimBrush" Color="#0B0D12"/>
+</ResourceDictionary>

@@ -1,0 +1,24 @@
+<Application x:Class="GemCraftLauncher.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:infra="clr-namespace:GemCraftLauncher.Infrastructure"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/DarkTheme.xaml"/>
+                <ResourceDictionary Source="Themes/GeminiControls.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <infra:InverseBoolConverter x:Key="InvBool"/>
+            <infra:BoolToVisibilityConverter x:Key="BoolToVis"/>
+            <infra:BoolToVisibilityConverter x:Key="InvBoolToVis" Invert="True"/>
+            <infra:NonEmptyToVisibilityConverter x:Key="NonEmptyToVis"/>
+            <infra:NonEmptyToVisibilityConverter x:Key="EmptyToVis" Invert="True"/>
+            <infra:EqualityToBoolConverter x:Key="EqToBool"/>
+            <infra:EqualityToVisibilityConverter x:Key="EqToVis"/>
+            <infra:AccountTypeBrushConverter x:Key="AccountTypeBrush"/>
+            <infra:BoolToStatusBrushConverter x:Key="BoolStatusBrush"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

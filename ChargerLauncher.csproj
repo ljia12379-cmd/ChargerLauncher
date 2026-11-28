@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>ChargerLauncher</AssemblyName>
+    <RootNamespace>GemCraftLauncher</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Charger Launcher</Product>
+    <Description>AI-powered Minecraft Java Edition Launcher</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+</Project>

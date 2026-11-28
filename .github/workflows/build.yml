@@ -1,0 +1,33 @@
+name: Build Charger Launcher
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Build Release
+        run: dotnet build ChargerLauncher.csproj -c Release
+
+      - name: Publish Portable Win-x64
+        run: dotnet publish ChargerLauncher.csproj -c Release -r win-x64 --self-contained false -o publish/ChargerLauncher-win-x64
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChargerLauncher-win-x64
+          path: publish/ChargerLauncher-win-x64/
