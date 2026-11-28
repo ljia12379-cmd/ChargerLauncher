@@ -1,0 +1,201 @@
+/* ============================================================================
+   Charger Launcher · Liquid Glass × Gemini Skin for MC 一键开服
+   与 Charger Launcher 的 DarkTheme / LightTheme 视觉体系完全统一
+   ========================================================================= */
+
+/* ── 浅色液态琉璃令牌 ────────────────────────────────────────────────────── */
+:root,
+:root[data-theme="light"] {
+  --primary: #0b57d0;
+  --primary-hover: #0842a0;
+  --on-primary: #ffffff;
+  --ink: #1f1f1f;
+  --body: #444746;
+  --mute: #747775;
+
+  --hairline: rgba(196, 199, 197, 0.45);
+  --hairline-strong: #c4c7c5;
+  --hairline-field: rgba(196, 199, 197, 0.72);
+
+  --canvas: rgba(255, 255, 255, 0.78);
+  --canvas-soft: #f5f8fc;
+  --canvas-soft-2: #e9eef6;
+
+  --link: #0b57d0;
+  --link-deep: #0842a0;
+  --link-bg-soft: #d3e3fd;
+
+  --success: #137333;
+  --error: #c5221f;
+  --error-soft: #fce8e6;
+  --error-deep: #a50e0e;
+  --warning: #b06000;
+  --warning-soft: #fef7e0;
+  --warning-deep: #8c4a00;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+
+  --ring: 0 0 0 3px rgba(11, 87, 208, 0.18);
+  --glass-rim: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 8px 28px -10px rgba(11, 87, 208, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* ── 深色液态琉璃令牌（对齐 Charger DarkTheme）────────────────────────────── */
+:root[data-theme="dark"] {
+  --primary: #a8c7fa;
+  --primary-hover: #d3e3fd;
+  --on-primary: #062e6f;
+  --ink: #e3e3e3;
+  --body: #c4c7c5;
+  --mute: #8e918f;
+
+  --hairline: rgba(255, 255, 255, 0.085);
+  --hairline-strong: #444746;
+  --hairline-field: rgba(255, 255, 255, 0.14);
+
+  --canvas: rgba(30, 31, 32, 0.76);
+  --canvas-soft: #131314;
+  --canvas-soft-2: rgba(40, 42, 44, 0.82);
+
+  --link: #a8c7fa;
+  --link-deep: #d3e3fd;
+  --link-bg-soft: rgba(0, 74, 119, 0.55);
+
+  --success: #81c995;
+  --error: #f28b82;
+  --error-soft: rgba(242, 139, 130, 0.15);
+  --error-deep: #f6aea9;
+  --warning: #fdd663;
+  --warning-soft: rgba(253, 214, 99, 0.14);
+  --warning-deep: #fde293;
+
+  --selection-bg: #a8c7fa;
+  --selection-fg: #062e6f;
+
+  --term: #0d0e11;
+  --term-panel: #14161a;
+  --term-input: #0a0b0e;
+
+  --e1: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --e2: 0 4px 16px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  --e3: 0 8px 24px rgba(0, 0, 0, 0.34), inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+  --e4: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  --e5: 0 20px 44px rgba(0, 0, 0, 0.52), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+
+  --ring: 0 0 0 3px rgba(168, 199, 250, 0.22);
+  --glass-rim: rgba(168, 199, 250, 0.18);
+  --glass-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+/* ── 液态流光环境底色 ─────────────────────────────────────────────────────── */
+body {
+  background-color: var(--canvas-soft);
+  background-image:
+    radial-gradient(55% 42% at 14% 4%, rgba(66, 133, 244, 0.12), transparent 72%),
+    radial-gradient(48% 38% at 88% 12%, rgba(155, 114, 203, 0.10), transparent 72%),
+    radial-gradient(45% 40% at 52% 96%, rgba(129, 201, 149, 0.07), transparent 70%);
+  background-attachment: fixed;
+}
+
+:root[data-theme="light"] body {
+  background-image:
+    radial-gradient(55% 42% at 14% 4%, rgba(11, 87, 208, 0.07), transparent 72%),
+    radial-gradient(48% 38% at 88% 12%, rgba(142, 84, 233, 0.06), transparent 72%);
+}
+
+/* ── 顶栏 / 侧栏 / 卡片液态琉璃化 ─────────────────────────────────────────── */
+.topbar,
+.side,
+.brand {
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .side,
+:root[data-theme="dark"] .brand {
+  background: rgba(24, 25, 28, 0.72);
+}
+
+:root[data-theme="light"] .topbar,
+:root[data-theme="light"] .side,
+:root[data-theme="light"] .brand {
+  background: rgba(240, 244, 249, 0.78);
+}
+
+.card,
+.panel,
+.stat,
+.inst-card,
+.modal__card,
+.drawer {
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--r-lg);
+}
+
+/* 品牌标志改用 Charger 蓝紫渐变 */
+.brand__mark {
+  background: linear-gradient(135deg, #4285f4 0%, #9b72cb 55%, #d96570 100%) !important;
+  box-shadow: 0 2px 10px rgba(66, 133, 244, 0.35);
+}
+
+/* 侧栏激活态对齐 Gemini Nav Pill */
+.side__item.is-active,
+.nav__item.is-active,
+.side a.is-active,
+.side button.is-active {
+  background: var(--link-bg-soft) !important;
+  color: var(--link-deep) !important;
+  border-radius: 999px;
+}
+
+/* 主按钮圆润胶囊质感 */
+.btn--primary,
+button.btn--primary {
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(66, 133, 244, 0.22);
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn--primary:hover,
+button.btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(66, 133, 244, 0.30);
+}
+
+.btn--primary:active,
+button.btn--primary:active {
+  transform: scale(0.98);
+}
+
+/* 精致暗色滚动条 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(142, 145, 143, 0.32);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 199, 250, 0.5);
+}
+
+/* ── 内嵌在 Charger Launcher 时的精简适配 ────────────────────────────────── */
+html[data-embed="1"] .app {
+  --nav-h: 54px;
+  --side-w: 206px;
+}
+
+html[data-embed="1"] .topbar .seg[aria-label="外观主题"] {
+  display: none;
+}

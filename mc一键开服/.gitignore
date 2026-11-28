@@ -1,0 +1,9 @@
+# 运行时数据（实例、核心缓存、备份、注册表）—— 不纳入版本管理
+data/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

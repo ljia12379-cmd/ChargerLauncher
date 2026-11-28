@@ -1,0 +1,15 @@
+{
+  "name": "mc-oneclick-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MC 一键开服 · 零依赖本地 Minecraft 开服面板",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}

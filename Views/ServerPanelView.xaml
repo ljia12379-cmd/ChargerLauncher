@@ -1,0 +1,85 @@
+<UserControl x:Class="GemCraftLauncher.Views.ServerPanelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf">
+    <Grid Margin="18,4,18,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Compact Liquid Glass Control Strip -->
+        <Border Grid.Row="0"
+                Style="{StaticResource GeminiCard}"
+                Padding="14,9"
+                Margin="0,0,0,10"
+                CornerRadius="14">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{DynamicResource WarningBrush}" Margin="0,0,9,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="MC 一键开服面板" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="StatusLabel" Text="准备就绪" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button Style="{StaticResource GeminiTonalButton}" Padding="11,5" Margin="0,0,6,0" Click="Reload_Click" ToolTip="刷新开服面板">
+                        <TextBlock Text="刷新" FontSize="12"/>
+                    </Button>
+                    <Button Style="{StaticResource GeminiTonalButton}" Padding="11,5" Margin="0,0,6,0" Click="Restart_Click" ToolTip="重启本地开服后端服务">
+                        <TextBlock Text="重启服务" FontSize="12"/>
+                    </Button>
+                    <Button Style="{StaticResource GeminiTonalButton}" Padding="11,5" Click="OpenExternal_Click" ToolTip="在系统默认浏览器中打开">
+                        <TextBlock Text="浏览器打开 ↗" FontSize="12"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Embedded WebView2 Container -->
+        <Border Grid.Row="1"
+                Background="{DynamicResource CardBgBrush}"
+                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                BorderThickness="1"
+                CornerRadius="16"
+                ClipToBounds="True">
+            <Grid>
+                <wv2:WebView2 x:Name="PanelWebView" Visibility="Collapsed"/>
+
+                <!-- Loading / Error Overlay -->
+                <StackPanel x:Name="OverlayPanel"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center"
+                            MaxWidth="460"
+                            Margin="24">
+                    <TextBlock x:Name="OverlayTitle"
+                               Text="正在启动 MC 一键开服面板…"
+                               FontSize="17"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock x:Name="OverlayDesc"
+                               Text="正在检测本地 Node.js 环境并拉起开服后端（不会弹出命令行黑框）"
+                               FontSize="13"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               Margin="0,8,0,18"
+                               Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    <StackPanel x:Name="OverlayActions"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                Visibility="Collapsed">
+                        <Button Style="{StaticResource GeminiPrimaryButton}"
+                                Content="重试启动"
+                                Padding="16,7"
+                                Margin="0,0,8,0"
+                                Click="Retry_Click"/>
+                        <Button Style="{StaticResource GeminiTonalButton}"
+                                Content="在浏览器打开"
+                                Padding="14,7"
+                                Click="OpenExternal_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

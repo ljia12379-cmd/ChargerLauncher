@@ -17,6 +17,7 @@ public partial class MainWindow : Window
 
         _vm.PropertyChanged += Vm_PropertyChanged;
         Loaded += MainWindow_Loaded;
+        Closed += (_, _) => ServerPanelPage.Shutdown();
     }
 
     private void MainWindow_Loaded(object sender, RoutedEventArgs e)
@@ -41,6 +42,12 @@ public partial class MainWindow : Window
 
             case nameof(MainViewModel.ActivePage):
                 AnimateActivePage(_vm.ActivePage);
+                if (_vm.ActivePage == "ServerPanel")
+                    _ = ServerPanelPage.ActivateAsync(_vm.IsDarkTheme);
+                break;
+
+            case nameof(MainViewModel.IsDarkTheme):
+                ServerPanelPage.SyncTheme(_vm.IsDarkTheme);
                 break;
 
             case nameof(MainViewModel.IsDownloadDrawerOpen):
@@ -67,6 +74,7 @@ public partial class MainWindow : Window
             "AI" => AiPage,
             "Library" => LibraryPage,
             "Download" => DownloadPage,
+            "ServerPanel" => ServerPanelPage,
             "Accounts" => AccountsPage,
             "Logs" => LogsPage,
             "Settings" => SettingsPage,

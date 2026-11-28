@@ -18,6 +18,7 @@ desktop.ini
 charger_data/
 gemcraft_data/
 .minecraft/
+mc一键开服/data/
 config.json
 *.log
 startup_error.log

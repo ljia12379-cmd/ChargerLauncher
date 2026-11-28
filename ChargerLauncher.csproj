@@ -8,10 +8,20 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>ChargerLauncher</AssemblyName>
     <RootNamespace>GemCraftLauncher</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.1.0-beta</Version>
     <Product>Charger Launcher</Product>
     <Description>AI-powered Minecraft Java Edition Launcher</Description>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="mc一键开服\package.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="mc一键开服\server\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="mc一键开服\web\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 
 </Project>

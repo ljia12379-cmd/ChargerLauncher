@@ -1,0 +1,18 @@
+[
+  {
+    "name": "12-sakura-help",
+    "hash": "#/s/server-x2ra/connect",
+    "wait": 9000,
+    "height": 2000,
+    "script": "localStorage.setItem('mc.tunnel.provider','sakura');location.reload();",
+    "afterScriptWait": 9000
+  },
+  {
+    "name": "13-sakura-expanded",
+    "hash": "#/s/server-x2ra/connect",
+    "wait": 9000,
+    "height": 2400,
+    "script": "const d=[...document.querySelectorAll('details')].find(x=>x.textContent.includes('让 frpc 自己生成'));if(d)d.open=true;",
+    "afterScriptWait": 1200
+  }
+]

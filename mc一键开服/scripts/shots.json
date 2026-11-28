@@ -1,0 +1,34 @@
+[
+  { "name": "01-dashboard", "hash": "#/", "wait": 2600 },
+  { "name": "02-console", "hash": "#/s/server-x2ra/console", "wait": 3000 },
+  { "name": "03-properties", "hash": "#/s/server-x2ra/properties", "wait": 3200 },
+  {
+    "name": "04-plugins",
+    "hash": "#/s/server-x2ra/plugins",
+    "wait": 2600,
+    "script": "document.querySelectorAll('.main .input')[0].value='EssentialsX';document.querySelectorAll('.main .btn--primary')[0].click();",
+    "afterScriptWait": 4000
+  },
+  {
+    "name": "05-market",
+    "hash": "#/market",
+    "wait": 2600,
+    "script": "document.querySelectorAll('.main .input')[0].value='worldedit';document.querySelectorAll('.main .btn--primary')[0].click();",
+    "afterScriptWait": 4000
+  },
+  { "name": "06-settings", "hash": "#/settings", "wait": 2600 },
+  {
+    "name": "07-create-wizard",
+    "hash": "#/",
+    "wait": 2600,
+    "script": "document.querySelectorAll('.main .btn--pill.btn--primary')[0].click();",
+    "afterScriptWait": 2400
+  },
+  {
+    "name": "08-wizard-versions",
+    "hash": "#/settings",
+    "wait": 2200,
+    "script": "location.hash='#/';setTimeout(()=>{document.querySelectorAll('.main .btn--pill.btn--primary')[0].click();setTimeout(()=>{document.querySelector('.modal__foot .btn--primary').click();},700);},700);",
+    "afterScriptWait": 5200
+  }
+]
